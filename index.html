@@ -293,7 +293,7 @@
     .final h2{font-size:32px}
   }
   /* niches (17 Dec) */
-  .niche{margin-top:56px}
+  .niche{margin-top:0}
   .nh{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px}
   .ncards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .ncard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px}
@@ -310,24 +310,34 @@
   .nnote{font-size:13px;color:var(--muted);margin-top:12px}
   .swipe{display:none;font-weight:600;color:var(--ink-2)}
   @media (max-width:640px){.swipe{display:inline}}
-  .nbig{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0 0 24px}
+  .nbig{margin:0 0 32px}
   .nimg{aspect-ratio:3/2;border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden;padding:0}
   .nimg{cursor:zoom-in}
   .lb{position:fixed;inset:0;background:rgba(11,21,48,.86);display:flex;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:16px}
   .lb img{max-width:94vw;max-height:88vh;border-radius:10px;background:#fff;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
   .nimg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
   @media (max-width:960px){.ncards{grid-template-columns:repeat(2,1fr)}}
+  .nmore{display:none}
+  .nall{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:999px;padding:13px 22px;text-decoration:none}
+  .nall:hover{background:var(--ink);color:#fff}
+  @media (max-width:640px){.nall{display:flex;justify-content:center}}
   @media (max-width:640px){
-    .niche{margin-top:40px}
-    .nh{font-size:20px}
-    .ncards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
-    .ncards::-webkit-scrollbar{display:none}
-    .ncard{flex:0 0 88%;scroll-snap-align:center;padding:16px 12px 14px;gap:12px}
-    .nimg{border:0;border-radius:8px;margin:0 -4px}
-    .nbig{font-size:26px;line-height:1.15}
-    .ncard .nl{font-size:17px}
-    .nm b{font-size:26px}
-    .nm span{font-size:14px}
+    .nh{font-size:20px;margin-bottom:12px}
+    .ncards{grid-template-columns:1fr;gap:12px}
+    .ncard{padding:16px 14px 12px;gap:10px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+    .ncard .nl{grid-column:1/-1;font-size:17px}
+    .ncard .nt{grid-column:1/-1;margin-top:-6px}
+    .nimg{grid-column:1/-1;border:0;border-radius:8px;margin:2px -4px 0}
+    .nm b{font-size:22px;white-space:nowrap}
+    .nm span{font-size:13px}
+    .nm + .nm{padding-top:0;border-top:0;padding-left:14px;border-left:1px solid var(--line)}
+    .nm:only-of-type{grid-column:1/-1}
+    .ncard .nd{grid-column:1/-1;margin-top:0;padding-top:8px}
+    .nhide{display:none}
+    .nmore{display:block;width:100%;margin-top:14px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .niche.all .nhide{display:block}
+    .niche.all .ncards.nhide{display:grid}
+    .niche.all .nmore{display:none}
   }
 </style>
 <script>
@@ -407,76 +417,10 @@ fbq("track","PageView");
 <!-- RESULTS -->
 <section id="results">
   <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">Proof</p>
-      <h2 class="d">Real screenshots. Real numbers.</h2>
-      <p class="lead">From brands we run or ran. Names hidden, numbers untouched.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Results by channel">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p-meta" id="t-meta">Meta ads</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-email" id="t-email">Email + SMS</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-store" id="t-store">Store</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-google" id="t-google">Google</button>
-    </div>
-
-    <div class="panel on" id="p-meta" role="tabpanel" aria-labelledby="t-meta">
-      <div class="stats">
-        <div class="stat"><div class="n" data-count="888">888</div><div class="l">purchases from Meta ads</div><div class="s">$57,366 in sales, $23.71 per purchase</div></div>
-        <div class="stat"><div class="n up" data-count="2.73" data-decimals="2" data-suffix="x">2.73x</div><div class="l">ROAS on that account</div><div class="s">Ads Manager total</div></div>
-        <div class="stat"><div class="n up" data-count="5.67" data-decimals="2" data-suffix="x">5.67x</div><div class="l">best single day</div><div class="s">Ecom store: €150 spent, 10 purchases, €853</div></div>
-      </div>
-      <div class="shots">
-        <figure class="shot"><img draggable="false" src="/proof/wm/meta-888-orders.jpg" alt="Meta Ads Manager: 888 website purchases, 2.73 ROAS, 23.71 dollars per purchase, 57,366 dollars in sales" width="594" height="316" loading="lazy"><figcaption>Meta Ads Manager: 888 purchases, $57,366 in sales.</figcaption></figure>
-        <figure class="shot"><img draggable="false" src="/proof/wm/meta-day-5.7x.jpg" alt="Meta Ads Manager one day: 150 euro spent, 10 purchases, 852 euro, 5.67 ROAS" width="1337" height="298" loading="lazy"><figcaption>Ecom store, one day: €150 in, €853 out.</figcaption></figure>
-        <figure class="shot"><img draggable="false" src="/proof/wm/meta-one-day.jpg" alt="Meta Ads Manager one day: 167 dollars spent, 14 purchases, 695 dollars, 4.16 ROAS" width="1311" height="350" loading="lazy"><figcaption>One day: $167 spent, 14 purchases, 4.16x.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="panel" id="p-email" role="tabpanel" aria-labelledby="t-email">
-      <div class="stats">
-        <div class="stat"><div class="n up" data-count="10" data-suffix="×">10×</div><div class="l">email revenue in one month</div><div class="s">Ecom store: €592 to €5,967 a month (6 Sep to 6 Oct 2026 vs the month before)</div></div>
-        <div class="stat"><div class="n" data-count="6614" data-prefix="€">€6,614</div><div class="l">from email + SMS in 30 days</div><div class="s">Klaviyo, 30 days to 21 Nov 2026</div></div>
-        <div class="stat"><div class="n" data-count="5051" data-prefix="€">€5,051</div><div class="l">from automated flows</div><div class="s">Same 30 days, to 21 Nov 2026</div></div>
-        <div class="stat"><div class="n" data-count="1226">1,226</div><div class="l">subscribers from zero</div><div class="s">First 30 days, 6 Sep to 6 Oct 2026</div></div>
-      </div>
-      <div class="shots">
-        <figure class="shot"><img draggable="false" src="/proof/wm/klaviyo-30d-attributed.jpg" alt="Klaviyo: 6,614 euro attributed revenue in 30 days" width="564" height="134" loading="lazy"><figcaption>Klaviyo: €6,614 from email + SMS in the 30 days to 21 Nov 2026.</figcaption></figure>
-        <figure class="shot"><img draggable="false" src="/proof/wm/klaviyo-30d-split.jpg" alt="Klaviyo: 5,051 euro from flows" width="631" height="86" loading="lazy"><figcaption>€5,051 of it from automated flows, same 30 days.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="panel" id="p-store" role="tabpanel" aria-labelledby="t-store">
-      <div class="stats">
-        <div class="stat"><div class="n up" data-count="38" data-prefix="+" data-suffix="%">+38%</div><div class="l">more finished checkouts</div><div class="s">Ecom store: 20.6% to 28.4% (6 Sep to 6 Oct 2026)</div></div>
-        <div class="stat"><div class="n up" data-count="9" data-prefix="+€">+€9</div><div class="l">per order</div><div class="s">€81.53 to €90.70 average order, same month</div></div>
-        <div class="stat"><div class="n" data-count="36.3" data-decimals="1" data-prefix="€" data-suffix="K">€36.3K</div><div class="l">sales in one month</div><div class="s">Ecom store, 481 orders</div></div>
-        <div class="stat"><div class="n" data-count="28.8" data-decimals="1" data-prefix="$" data-suffix="K">$28.8K</div><div class="l">sales in one month</div><div class="s">Eyewear brand, 650 orders</div></div>
-      </div>
-      <div class="shots">
-        <figure class="shot"><img draggable="false" src="/proof/wm/brand-a-30d-home.jpg" alt="Shopify: ecom store, 36.3K euro sales in one month" width="615" height="425" loading="lazy"><figcaption>Ecom store in Shopify, 22 Oct to 21 Nov 2026.</figcaption></figure>
-        <figure class="shot"><img draggable="false" src="/proof/wm/brand-b-30d-home.jpg" alt="Shopify: eyewear brand, 28.8K dollar sales in one month" width="615" height="425" loading="lazy"><figcaption>Eyewear brand in Shopify, 22 Oct to 21 Nov 2026.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="panel" id="p-google" role="tabpanel" aria-labelledby="t-google">
-      <div class="stats gstats">
-        <div class="stat"><div class="n" data-count="6577" data-prefix="€">€6,577</div><div class="l">in sales</div><div class="s">Conversion value</div></div>
-        <div class="stat"><div class="n" data-count="909" data-prefix="€">€909</div><div class="l">spent</div><div class="s">All campaigns</div></div>
-        <div class="stat"><div class="n up" data-count="7.24" data-decimals="2" data-suffix="×">7.24×</div><div class="l">return (ROAS)</div><div class="s">€7.24 back per €1</div></div>
-        <div class="stat"><div class="n" data-count="76">76</div><div class="l">conversions</div><div class="s">€11.96 each</div></div>
-        <div class="stat"><div class="n" data-count="1999">1,999</div><div class="l">clicks</div><div class="s">€0.45 per click</div></div>
-        <div class="stat"><div class="n" data-count="3.21" data-decimals="2" data-suffix="%">3.21%</div><div class="l">click-through rate</div><div class="s">62,337 impressions</div></div>
-        <p class="gnote">Ecom store, Google Ads, all time: 6 Nov to 17 Dec 2026.</p>
-      </div>
-      <div class="shots">
-        <figure class="shot"><img draggable="false" src="/proof/wm/google-ads-roas.jpg" alt="Google Ads campaigns, all time 6 Nov to 17 Dec 2026: 76 conversions, 908.74 euro cost, 6,577.01 conversion value, 7.24 conversion value per cost" width="1072" height="422" loading="lazy"><figcaption>Google Ads, all time: €909 spent, €6,577 back, 7.24 ROAS.</figcaption></figure>
-      </div>
-    </div>
-
     <div class="niche reveal">
-      <h3 class="nbig">Don't take our word for it. Check it yourself.</h3>
-      <h3 class="nh">Latest results.<span class="sw">Swipe →</span></h3>
+      <p class="kicker">Proof</p>
+      <h2 class="d nbig">Don't take our word for it. Check it yourself.</h2>
+      <h3 class="nh">Latest results.</h3>
       <div class="ncards">
         <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Ads · Email · Store</span>
           <div class="nimg"><img draggable="false" src="/proof/wm/card-bfcm.jpg" alt="Shopify live view, Black Friday: 7,060 euro total sales, 80 orders" width="960" height="640" loading="lazy"></div>
@@ -499,32 +443,9 @@ fbq("track","PageView");
           <div class="nm"><b>888</b><span>Meta purchases at 2.73 ROAS</span></div>
           <p class="nd">Oct 2026</p></div>
       </div>
-      <h3 class="nh nh2">Best results.<span class="sw">Swipe →</span></h3>
-      <div class="ncards">
-        <div class="ncard"><span class="nl">Streetwear brand</span><span class="nt">Ads</span>
-          <div class="nimg"><img draggable="false" src="/proof/wm/card-streetwear.jpg" alt="Shopify: 610.9K dollars total sales, last 12 months, 10,379 orders" width="960" height="640" loading="lazy"></div>
-          <div class="nm"><b>$610.9K</b><span>in sales over 12 months</span></div>
-          <div class="nm"><b>10,379</b><span>orders</span></div>
-          <p class="nd">12 months to May 2026</p></div>
-        <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Meta ads</span>
-          <div class="nimg"><img draggable="false" src="/proof/wm/card-meta-7x.jpg" alt="Meta Ads Manager: 950.64 dollars spent, 52 purchases, 6,822.60 dollars, 7.18 ROAS" width="960" height="640" loading="lazy"></div>
-          <div class="nm"><b>7.18x</b><span>return on Meta ads</span></div>
-          <div class="nm"><b>$951 → $6,823</b><span>52 purchases at $18.28 each</span></div>
-          <p class="nd">May 2026</p></div>
-        <div class="ncard"><span class="nl">Supplement brand</span><span class="nt">Store · Ads</span>
-          <div class="nimg"><img draggable="false" src="/proof/wm/card-supplement.jpg" alt="Shopify analytics: 51,057 dollars in 30 days, 3.83 percent conversion rate" width="960" height="640" loading="lazy"></div>
-          <div class="nm"><b>$51K</b><span>in one month, up from $10-15K months</span></div>
-          <div class="nm"><b>1.5% → 3.83%</b><span>conversion rate</span></div>
-          <p class="nd">10 Apr to 9 May 2026</p></div>
-        <div class="ncard"><span class="nl">Dropshipping store</span><span class="nt">Meta ads · Creative</span>
-          <div class="nimg"><img draggable="false" src="/proof/wm/card-dropship.jpg" alt="Shopify: 20,615 dollars, 204 orders, 3 May to 9 Jun 2026" width="960" height="640" loading="lazy"></div>
-          <div class="nm"><b>$20,615</b><span>in sales, up 1,200% on the period before</span></div>
-          <div class="nm"><b>204</b><span>orders</span></div>
-          <p class="nd">3 May to 9 Jun 2026</p></div>
-      </div>
       <p class="nnote">Brand names hidden. Tap a screenshot to see it full size.</p>
+      <a class="nall" href="/results/">See all results <span aria-hidden="true">→</span></a>
     </div>
-
   </div>
 </section>
 
@@ -696,7 +617,7 @@ fbq("track","PageView");
   // nav border + sticky phone bar
   var nav=document.getElementById('nav'), bar=document.getElementById('sbar'), heroCta=document.querySelector('.hero .btn'), finalSec=document.querySelector('.final');
   function upd(){
-    var h=heroCta.getBoundingClientRect().bottom<0, f=finalSec.getBoundingClientRect().top<innerHeight;
+    var h=heroCta?heroCta.getBoundingClientRect().bottom<0:scrollY>200, f=finalSec.getBoundingClientRect().top<innerHeight;
     bar.classList.toggle('show',h && !f);
   }
   addEventListener('scroll',upd,{passive:true}); upd();
