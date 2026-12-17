@@ -18,8 +18,8 @@
   .logo i{font-style:normal;color:var(--accent)}
   h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.025em;line-height:1.05;color:var(--ink)}
   h1 .it{font-style:normal;color:var(--accent)}
-  html,body{min-height:100%}
-  body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+  html,body{min-height:100%;overscroll-behavior-y:none}
+  body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   header{padding:22px 20px 0;text-align:center}
   .bar{max-width:560px;width:calc(100% - 40px);margin:22px auto 0;height:6px;border-radius:6px;background:var(--tint);overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .35s ease}
@@ -66,6 +66,21 @@
   .iti__country.iti__highlight{background:var(--tint)}
   .iti__dial-code{color:var(--muted)}
   .iti--fullscreen-popup.iti--container{background:rgba(11,21,48,.5)}
+  @media (max-width:640px){
+    header{padding:14px 20px 0}
+    .bar{margin-top:14px}
+    main{padding:20px 20px 24px}
+    .back{margin-bottom:12px}
+    .num{margin-bottom:8px}
+    h1{font-size:26px;margin-bottom:8px}
+    .sub{font-size:15px;margin-bottom:18px}
+    .opts{gap:8px}
+    .opt{padding:12px 14px;font-size:16px;border-radius:12px}
+    .opt kbd{width:26px;height:26px}
+    .row{margin-top:20px}
+    input{padding:13px 14px;font-size:17px}
+    .two{gap:10px}
+  }
   #cal{max-width:1000px;margin:0 auto;width:100%}
   .calendly-inline-widget{min-width:300px;height:1060px}
   .wide{max-width:1000px}

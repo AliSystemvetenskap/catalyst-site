@@ -212,7 +212,37 @@
     details p{padding:0 18px 18px}
     .final{padding:80px 0 96px}
     .sbar{display:block}
-    footer{padding-bottom:110px}
+  }
+  /* round 3 (17 Dec) */
+  html,body{overscroll-behavior-y:none}
+  .stat .n.up{color:#0E9F5B}
+  .mini .n.up{color:#4ADE95}
+  .gstats{grid-template-columns:repeat(3,1fr)}
+  @media (min-width:641px){
+    .grid{display:flex;flex-wrap:wrap;justify-content:center}
+    .grid .svc{flex:0 0 calc(25% - 10.5px)}
+  }
+  @media (min-width:641px) and (max-width:960px){.grid .svc{flex-basis:calc(50% - 7px)}}
+  .gnote{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:2px}
+  .svc-cta{margin-top:28px;text-align:center}
+  .keep{margin:14px auto 0;max-width:560px;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;background:var(--accent);color:#fff;border-radius:18px;padding:18px 22px}
+  .keep .kic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+  .keep .kic svg{width:20px;height:20px}
+  .keep h3{font-size:17px;line-height:1.3}
+  .keep p{font-size:15px;color:#DCE4FF;margin-top:2px;line-height:1.45}
+  @media (max-width:640px){.keep{flex-direction:column;text-align:center;gap:10px;padding:20px}}
+  @media (max-width:640px){
+    .gstats{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr;gap:0;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+    .grid .svc{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 16px;grid-column:auto}
+    .grid .svc:first-child{border-top:0}
+    .grid .svc .ic{grid-row:span 2;width:36px;height:36px;border-radius:10px}
+    .grid .svc h3{margin:0;font-size:16px;line-height:1.3}
+    .grid .svc p{display:block;margin:2px 0 0;font-size:14px;line-height:1.4}
+    .grid .svc.hl{border-radius:0;text-align:left}
+    .grid .svc.hl p{font-size:14px}
+    .why .ph{height:auto;aspect-ratio:3/4}
+    .why .ph img{object-position:50% 50%}
   }
   /* proof protection */
   .shot{position:relative}
@@ -247,17 +277,8 @@
     .step p{font-size:15px;margin-top:4px}
     .step .get{margin-top:6px}
     /* services: 2 columns, titles only */
-    .grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-    .svc{padding:14px;border-radius:14px}
-    .svc .ic{width:34px;height:34px;border-radius:10px}
-    .svc h3{font-size:15px;margin-top:10px}
-    .svc p{display:none}
-    .svc.hl,.grid .svc:nth-child(7){grid-column:1/-1}
-    .svc.hl p{display:block;font-size:14px}
     /* about: short photo */
     .why{gap:24px}
-    .why .ph{aspect-ratio:auto;height:300px;max-width:none}
-    .why .ph img{object-position:50% 30%}
     .why ul{margin-top:18px;gap:10px}
     .why li{font-size:15px}
     /* fit: top 3 each */
@@ -303,10 +324,10 @@ fbq("track","PageView");
         <figcaption>Dropshipping store, 90 days. Straight from Shopify.</figcaption>
       </figure>
       <div class="stack">
-        <div class="mini"><div class="n" data-count="339" data-prefix="+" data-suffix="%">+339%</div><p>sales in 90 days, dropshipping store</p></div>
-        <div class="mini"><div class="n acc2" data-count="888">888</div><p>purchases from Meta ads at 2.73x ROAS</p></div>
-        <div class="mini"><div class="n" data-count="10" data-suffix="×">10×</div><p>email revenue in one month, clothing brand</p></div>
-        <div class="mini"><div class="n acc2" data-count="12.4" data-decimals="1" data-suffix="×">12.4×</div><p>return on Google Ads in the first 26 days</p></div>
+        <div class="mini"><div class="n up" data-count="339" data-prefix="+" data-suffix="%">+339%</div><p>sales in 90 days, dropshipping store</p></div>
+        <div class="mini"><div class="n" data-count="888">888</div><p>purchases from Meta ads at 2.73x ROAS</p></div>
+        <div class="mini"><div class="n up" data-count="10" data-suffix="×">10×</div><p>email revenue in one month, clothing brand</p></div>
+        <div class="mini"><div class="n up" data-count="7.24" data-decimals="2" data-suffix="×">7.24×</div><p>return on Google Ads, all time</p></div>
       </div>
     </div>
   </div>
@@ -362,8 +383,8 @@ fbq("track","PageView");
     <div class="panel on" id="p-meta" role="tabpanel" aria-labelledby="t-meta">
       <div class="stats">
         <div class="stat"><div class="n" data-count="888">888</div><div class="l">purchases from Meta ads</div><div class="s">$57,366 in sales, $23.71 per purchase</div></div>
-        <div class="stat"><div class="n acc" data-count="2.73" data-decimals="2" data-suffix="x">2.73x</div><div class="l">ROAS on that account</div><div class="s">Ads Manager total</div></div>
-        <div class="stat"><div class="n" data-count="5.67" data-decimals="2" data-suffix="x">5.67x</div><div class="l">best single day</div><div class="s">Clothing brand: €150 spent, 10 purchases, €853</div></div>
+        <div class="stat"><div class="n up" data-count="2.73" data-decimals="2" data-suffix="x">2.73x</div><div class="l">ROAS on that account</div><div class="s">Ads Manager total</div></div>
+        <div class="stat"><div class="n up" data-count="5.67" data-decimals="2" data-suffix="x">5.67x</div><div class="l">best single day</div><div class="s">Clothing brand: €150 spent, 10 purchases, €853</div></div>
       </div>
       <div class="shots">
         <figure class="shot"><img draggable="false" src="/proof/wm/meta-888-orders.jpg" alt="Meta Ads Manager: 888 website purchases, 2.73 ROAS, 23.71 dollars per purchase, 57,366 dollars in sales" width="594" height="316" loading="lazy"><figcaption>Meta Ads Manager: 888 purchases, $57,366 in sales.</figcaption></figure>
@@ -374,7 +395,7 @@ fbq("track","PageView");
 
     <div class="panel" id="p-email" role="tabpanel" aria-labelledby="t-email">
       <div class="stats">
-        <div class="stat"><div class="n acc" data-count="10" data-suffix="×">10×</div><div class="l">email revenue in one month</div><div class="s">Clothing brand: €592 to €5,967 a month (6 Sep to 6 Oct 2026 vs the month before)</div></div>
+        <div class="stat"><div class="n up" data-count="10" data-suffix="×">10×</div><div class="l">email revenue in one month</div><div class="s">Clothing brand: €592 to €5,967 a month (6 Sep to 6 Oct 2026 vs the month before)</div></div>
         <div class="stat"><div class="n" data-count="6614" data-prefix="€">€6,614</div><div class="l">from email + SMS in 30 days</div><div class="s">Klaviyo, 30 days to 21 Nov 2026</div></div>
         <div class="stat"><div class="n" data-count="5051" data-prefix="€">€5,051</div><div class="l">from automated flows</div><div class="s">Same 30 days, to 21 Nov 2026</div></div>
         <div class="stat"><div class="n" data-count="1226">1,226</div><div class="l">subscribers from zero</div><div class="s">First 30 days, 6 Sep to 6 Oct 2026</div></div>
@@ -387,8 +408,8 @@ fbq("track","PageView");
 
     <div class="panel" id="p-store" role="tabpanel" aria-labelledby="t-store">
       <div class="stats">
-        <div class="stat"><div class="n acc" data-count="38" data-prefix="+" data-suffix="%">+38%</div><div class="l">more finished checkouts</div><div class="s">Clothing brand: 20.6% to 28.4% (6 Sep to 6 Oct 2026)</div></div>
-        <div class="stat"><div class="n" data-count="9" data-prefix="+€">+€9</div><div class="l">per order</div><div class="s">€81.53 to €90.70 average order, same month</div></div>
+        <div class="stat"><div class="n up" data-count="38" data-prefix="+" data-suffix="%">+38%</div><div class="l">more finished checkouts</div><div class="s">Clothing brand: 20.6% to 28.4% (6 Sep to 6 Oct 2026)</div></div>
+        <div class="stat"><div class="n up" data-count="9" data-prefix="+€">+€9</div><div class="l">per order</div><div class="s">€81.53 to €90.70 average order, same month</div></div>
         <div class="stat"><div class="n" data-count="36.3" data-decimals="1" data-prefix="€" data-suffix="K">€36.3K</div><div class="l">sales in one month</div><div class="s">Clothing brand, 481 orders</div></div>
         <div class="stat"><div class="n" data-count="28.8" data-decimals="1" data-prefix="$" data-suffix="K">$28.8K</div><div class="l">sales in one month</div><div class="s">Eyewear brand, 650 orders</div></div>
       </div>
@@ -399,11 +420,14 @@ fbq("track","PageView");
     </div>
 
     <div class="panel" id="p-google" role="tabpanel" aria-labelledby="t-google">
-      <div class="stats">
-        <div class="stat"><div class="n acc" data-count="7.2" data-decimals="1" data-suffix="×">7.2×</div><div class="l">return on Google Ads, all time</div><div class="s">Clothing brand, 6 Nov to 17 Dec 2026</div></div>
-        <div class="stat"><div class="n" data-count="6577" data-prefix="€">€6,577</div><div class="l">in sales from Google</div><div class="s">76 conversions, all time</div></div>
-        <div class="stat"><div class="n" data-count="909" data-prefix="€">€909</div><div class="l">spent on Google Ads</div><div class="s">Same period, all campaigns</div></div>
-        <div class="stat"><div class="n" data-count="12.4" data-decimals="1" data-suffix="×">12.4×</div><div class="l">return in the first 26 days</div><div class="s">€336 in, €4,156 back (6 Nov to 1 Dec 2026)</div></div>
+      <div class="stats gstats">
+        <div class="stat"><div class="n" data-count="6577" data-prefix="€">€6,577</div><div class="l">in sales</div><div class="s">Conversion value</div></div>
+        <div class="stat"><div class="n" data-count="909" data-prefix="€">€909</div><div class="l">spent</div><div class="s">All campaigns</div></div>
+        <div class="stat"><div class="n up" data-count="7.24" data-decimals="2" data-suffix="×">7.24×</div><div class="l">return (ROAS)</div><div class="s">€7.24 back per €1</div></div>
+        <div class="stat"><div class="n" data-count="76">76</div><div class="l">conversions</div><div class="s">€11.96 each</div></div>
+        <div class="stat"><div class="n" data-count="1999">1,999</div><div class="l">clicks</div><div class="s">€0.45 per click</div></div>
+        <div class="stat"><div class="n" data-count="3.21" data-decimals="2" data-suffix="%">3.21%</div><div class="l">click-through rate</div><div class="s">62,337 impressions</div></div>
+        <p class="gnote">Clothing brand, Google Ads, all time: 6 Nov to 17 Dec 2026.</p>
       </div>
       <div class="shots">
         <figure class="shot"><img draggable="false" src="/proof/wm/google-ads-all-time.jpg" alt="Google Ads overview, all time 6 Nov to 17 Dec 2026: 2K clicks, 62.3K impressions, 909 euro cost" width="1010" height="540" loading="lazy"><figcaption>Google Ads account, all time: 6 Nov to 17 Dec 2026.</figcaption></figure>
@@ -441,8 +465,9 @@ fbq("track","PageView");
       <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Creatives + UGC</h3><p>New ads every month, made from what's working.</p></div>
       <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Email + SMS</h3><p>Flows and campaigns that sell without more ad spend.</p></div>
       <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-2 9H8z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><h3>Store conversion</h3><p>Product page, cart and checkout fixes that lift every order.</p></div>
-      <div class="svc hl reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg></div><h3>You keep it all</h3><p>Month-to-month. Every system we build stays yours.</p></div>
     </div>
+    <div class="keep reveal"><div class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg></div><div><h3>You keep it all</h3><p>Month-to-month. Every system we build stays yours.</p></div></div>
+    <div class="svc-cta reveal"><a href="/book/" class="btn">Apply for Your Free Growth Audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
