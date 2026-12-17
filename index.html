@@ -292,6 +292,43 @@
     .final{padding:64px 0}
     .final h2{font-size:32px}
   }
+  /* niches (17 Dec) */
+  .niche{margin-top:56px}
+  .nh{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px}
+  .ncards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ncard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px}
+  .ncard .nl{font-size:18px;font-weight:700;color:var(--ink);line-height:1.2}
+  .ncard .nt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:-8px}
+  .nm b{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .nm + .nm{padding-top:12px;border-top:1px solid var(--line)}
+  .ncard .nt{color:var(--muted)!important}
+  .nm span{display:block;font-size:14px;color:var(--ink-2);margin-top:2px}
+  .ncard .nd{font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+  .nh2{margin-top:40px}
+  .sw{display:none;float:right;font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+  @media (max-width:640px){.sw{display:inline}}
+  .nnote{font-size:13px;color:var(--muted);margin-top:12px}
+  .swipe{display:none;font-weight:600;color:var(--ink-2)}
+  @media (max-width:640px){.swipe{display:inline}}
+  .nbig{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0 0 24px}
+  .nimg{aspect-ratio:3/2;border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden;padding:0}
+  .nimg{cursor:zoom-in}
+  .lb{position:fixed;inset:0;background:rgba(11,21,48,.86);display:flex;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:16px}
+  .lb img{max-width:94vw;max-height:88vh;border-radius:10px;background:#fff;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+  .nimg img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+  @media (max-width:960px){.ncards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){
+    .niche{margin-top:40px}
+    .nh{font-size:20px}
+    .ncards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+    .ncards::-webkit-scrollbar{display:none}
+    .ncard{flex:0 0 88%;scroll-snap-align:center;padding:16px 12px 14px;gap:12px}
+    .nimg{border:0;border-radius:8px;margin:0 -4px}
+    .nbig{font-size:26px;line-height:1.15}
+    .ncard .nl{font-size:17px}
+    .nm b{font-size:26px}
+    .nm span{font-size:14px}
+  }
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
@@ -435,6 +472,57 @@ fbq("track","PageView");
       <div class="shots">
         <figure class="shot"><img draggable="false" src="/proof/wm/google-ads-roas.jpg" alt="Google Ads campaigns, all time 6 Nov to 17 Dec 2026: 76 conversions, 908.74 euro cost, 6,577.01 conversion value, 7.24 conversion value per cost" width="1072" height="422" loading="lazy"><figcaption>Google Ads, all time: €909 spent, €6,577 back, 7.24 ROAS.</figcaption></figure>
       </div>
+    </div>
+
+    <div class="niche reveal">
+      <h3 class="nbig">Don't take our word for it. Check it yourself.</h3>
+      <h3 class="nh">Latest results.<span class="sw">Swipe →</span></h3>
+      <div class="ncards">
+        <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Ads · Email · Store</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-bfcm.jpg" alt="Shopify live view, Black Friday: 7,060 euro total sales, 80 orders" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>€7,060</b><span>in sales in one day, 80 orders</span></div>
+          <div class="nm"><b>+162%</b><span>on the day before</span></div>
+          <p class="nd">Black Friday, 27 Nov 2026</p></div>
+        <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Meta ads</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-meta-10x.jpg" alt="Meta Ads Manager 18 Nov 2026: 73.79 euro spent, 9 purchases, 769.85 euro, 10.43 ROAS" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>10.43x</b><span>return on one day of ad spend</span></div>
+          <div class="nm"><b>€74 → €770</b><span>9 purchases at €8.20 each</span></div>
+          <p class="nd">18 Nov 2026</p></div>
+        <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Ads · Email · Store</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-shopify-month.jpg" alt="Shopify: 77,066 euro total sales, 6 Sep to 4 Oct 2026, 712 orders fulfilled" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>€77,066</b><span>in sales in one month</span></div>
+          <div class="nm"><b>712</b><span>orders fulfilled</span></div>
+          <p class="nd">6 Sep to 4 Oct 2026</p></div>
+        <div class="ncard"><span class="nl">Eyewear brand</span><span class="nt">Ads · Email · Creative</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-eyewear.jpg" alt="Meta Ads Manager: 888 purchases, 2.73 ROAS" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>$79,319</b><span>in sales in 30 days, 1,716 orders</span></div>
+          <div class="nm"><b>888</b><span>Meta purchases at 2.73 ROAS</span></div>
+          <p class="nd">Oct 2026</p></div>
+      </div>
+      <h3 class="nh nh2">Best results.<span class="sw">Swipe →</span></h3>
+      <div class="ncards">
+        <div class="ncard"><span class="nl">Streetwear brand</span><span class="nt">Ads</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-streetwear.jpg" alt="Shopify: 610.9K dollars total sales, last 12 months, 10,379 orders" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>$610.9K</b><span>in sales over 12 months</span></div>
+          <div class="nm"><b>10,379</b><span>orders</span></div>
+          <p class="nd">12 months to May 2026</p></div>
+        <div class="ncard"><span class="nl">Ecom store</span><span class="nt">Meta ads</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-meta-7x.jpg" alt="Meta Ads Manager: 950.64 dollars spent, 52 purchases, 6,822.60 dollars, 7.18 ROAS" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>7.18x</b><span>return on Meta ads</span></div>
+          <div class="nm"><b>$951 → $6,823</b><span>52 purchases at $18.28 each</span></div>
+          <p class="nd">May 2026</p></div>
+        <div class="ncard"><span class="nl">Supplement brand</span><span class="nt">Store · Ads</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-supplement.jpg" alt="Shopify analytics: 51,057 dollars in 30 days, 3.83 percent conversion rate" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>$51K</b><span>in one month, up from $10-15K months</span></div>
+          <div class="nm"><b>1.5% → 3.83%</b><span>conversion rate</span></div>
+          <p class="nd">10 Apr to 9 May 2026</p></div>
+        <div class="ncard"><span class="nl">Dropshipping store</span><span class="nt">Meta ads · Creative</span>
+          <div class="nimg"><img draggable="false" src="/proof/wm/card-dropship.jpg" alt="Shopify: 20,615 dollars, 204 orders, 3 May to 9 Jun 2026" width="960" height="640" loading="lazy"></div>
+          <div class="nm"><b>$20,615</b><span>in sales, up 1,200% on the period before</span></div>
+          <div class="nm"><b>204</b><span>orders</span></div>
+          <p class="nd">3 May to 9 Jun 2026</p></div>
+      </div>
+      <p class="nnote">Brand names hidden. Tap a screenshot to see it full size.</p>
     </div>
 
   </div>
@@ -622,6 +710,9 @@ fbq("track","PageView");
       document.querySelectorAll('details[name="faq"]').forEach(function(o){ if(o!==d) o.open=false; }); });
   });
   // proof pictures: block right-click and drag
+  document.addEventListener('click', function(e){
+    var box=e.target.closest('.nimg'); if(box){ var im=box.querySelector('img'); var lb=document.createElement('div'); lb.className='lb'; lb.innerHTML='<img alt="" src="'+im.src+'">'; lb.addEventListener('click',function(){lb.remove()}); document.body.appendChild(lb); return; }
+  });
   document.addEventListener('contextmenu', function(e){ if(e.target.closest('.shot, .mini, img')) e.preventDefault(); });
   document.addEventListener('dragstart', function(e){ if(e.target.tagName==='IMG') e.preventDefault(); });
 </script>
