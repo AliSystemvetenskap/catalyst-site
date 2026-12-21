@@ -105,16 +105,10 @@ fbq("track","ViewContent",{content_name:"Book page"});
 <main id="main">
   <button class="back" id="back" type="button">← Back</button>
 
-  <section class="step" data-k="site">
-    <div class="num">Free growth audit · 1 of 7</div>
-    <h1>Drop your brand's <span class="it">website.</span></h1>
-    <p class="sub">About a minute. A few quick questions so we can prepare your audit before the call.</p>
-    <input id="site" placeholder="yourbrand.com" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false">
-  </section>
-
   <section class="step" data-k="rev">
-    <div class="num">2 of 7</div>
+    <div class="num">Free growth audit · 1 of 3</div>
     <h1>How much revenue is your brand <span class="it">doing monthly?</span></h1>
+    <p class="sub">3 quick questions, then pick a time.</p>
     <div class="opts" data-field="rev">
       <button class="opt" type="button"><kbd>A</kbd>Under $10k</button>
       <button class="opt" type="button"><kbd>B</kbd>$10k-$30k</button>
@@ -124,39 +118,8 @@ fbq("track","ViewContent",{content_name:"Book page"});
     </div>
   </section>
 
-  <section class="step" data-k="spend">
-    <div class="num">3 of 7</div>
-    <h1>How much are you spending on <span class="it">ads</span> per month?</h1>
-    <div class="opts" data-field="spend">
-      <button class="opt" type="button"><kbd>A</kbd>Under $1k</button>
-      <button class="opt" type="button"><kbd>B</kbd>$1k-$3k</button>
-      <button class="opt" type="button"><kbd>C</kbd>$3k-$10k</button>
-      <button class="opt" type="button"><kbd>D</kbd>$10k+</button>
-    </div>
-  </section>
-
-  <section class="step" data-k="role">
-    <div class="num">4 of 7</div>
-    <h1>What is your <span class="it">role</span> in the brand?</h1>
-    <div class="opts" data-field="role">
-      <button class="opt" type="button"><kbd>A</kbd>Owner / founder</button>
-      <button class="opt" type="button"><kbd>B</kbd>Co-owner / partner</button>
-      <button class="opt" type="button"><kbd>C</kbd>I work for the brand</button>
-    </div>
-  </section>
-
-  <section class="step" data-k="start">
-    <div class="num">5 of 7</div>
-    <h1>If it's a fit, when do you want to <span class="it">start?</span></h1>
-    <div class="opts" data-field="start">
-      <button class="opt" type="button"><kbd>A</kbd>Right away</button>
-      <button class="opt" type="button"><kbd>B</kbd>Within 30 days</button>
-      <button class="opt" type="button"><kbd>C</kbd>Just looking for now</button>
-    </div>
-  </section>
-
   <section class="step" data-k="problem">
-    <div class="num">6 of 7</div>
+    <div class="num">2 of 3</div>
     <h1>If we fixed one thing in the next 90 days, what would <span class="it">matter most?</span></h1>
     <div class="opts" data-field="problem">
       <button class="opt" type="button"><kbd>A</kbd>More profitable ads</button>
@@ -168,12 +131,13 @@ fbq("track","ViewContent",{content_name:"Book page"});
   </section>
 
   <section class="step" data-k="contact">
-    <div class="num">7 of 7 · You qualify</div>
+    <div class="num">3 of 3 · You qualify</div>
     <h1>Where should we send your <span class="it">confirmation?</span></h1>
     <p class="sub">The calendar invite and Google Meet link go here.</p>
     <div class="two"><input id="first" placeholder="First name" autocomplete="given-name"><input id="last" placeholder="Last name" autocomplete="family-name"></div>
     <div class="ew" style="margin-top:12px"><input id="email" type="email" placeholder="you@brand.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"><div class="sugg" id="sugg"></div></div>
     <div style="margin-top:12px"><input id="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <input id="site" style="margin-top:12px" placeholder="Your website (yourbrand.com)" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false">
   </section>
 
   <section class="step" data-k="nofit">
@@ -193,19 +157,19 @@ fbq("track","ViewContent",{content_name:"Book page"});
 </main>
 <div id="cal"></div>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async fetchpriority="high"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/intlTelInput.min.js"></script>
 <script>
-const BLOCK_UNDER_10K = true; // under $10k/month goes to the "not a fit yet" screen, not the calendar
+const BLOCK_UNDER_10K = false; // under $10k/month goes to the "not a fit yet" screen, not the calendar
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzqyTLL47dfVY40f2fLGHw-cG_Hjn8q_5qAlWqKzjHIp_OwvELhY2amHK7jPbBX-Cw/exec';         // Google Apps Script web app URL (lead log). Empty = logging off.
 const CAL = 'https://calendly.com/aloshmarketing/free-ads-breakdown?hide_gdpr_banner=1&hide_event_type_details=1';
-const KEY = 'catalyst_form_v4';
-const order = ['site','rev','spend','role','start','problem','contact'];
+const KEY = 'catalyst_form_v5';
+const order = ['rev','problem','contact'];
 const steps = [...document.querySelectorAll('.step')];
 const S = k => steps.find(s => s.dataset.k === k);
 const el = id => document.getElementById(id);
 const v = id => el(id).value.trim();
-let ans = {rev:'', spend:'', role:'', start:'', problem:''}, cur = 0, history = [];
+let ans = {rev:'', problem:''}, cur = 0, history = [];
 let leadId = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 // ---- cleaners ----
@@ -237,7 +201,7 @@ function restore(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'nul
   ['first','last','email','site'].forEach(k => { if (d[k]) el(k).value = d[k]; });
   if (d.phone) { if (iti) iti.setNumber(d.phone); else el('phone').value = d.phone; }
   ans = d.ans || ans; leadId = d.leadId || leadId;
-  ['rev','spend','role','start','problem'].forEach(f => S(f).querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b.textContent.slice(1).trim() === ans[f])));
+  ['rev','problem'].forEach(f => S(f).querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b.textContent.slice(1).trim() === ans[f])));
   const c = Math.min(d.cur || 0, order.length - 1);
   // only resume where every earlier step is still valid
   for (let i = 0; i < c; i++) { if (valid(order[i])) return; }
@@ -247,10 +211,7 @@ function restore(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'nul
 // ---- lead log (Google Sheet) ----
 // Cold if they don't decide or are just looking; otherwise hot
 function quality(){
-  const why = [];
-  if (ans.role === 'I work for the brand') why.push('not the owner');
-  if (ans.start === 'Just looking for now') why.push('just looking');
-  return why.length ? 'Cold: ' + why.join(', ') : (ans.role && ans.start ? 'Hot' : '');
+  return !ans.rev ? '' : ans.rev === 'Under $10k' ? 'Under $10k' : 'Hot';
 }
 function log(status){
   if (!SHEET_URL) return;
@@ -265,7 +226,7 @@ function show(k){
   steps.forEach(s => s.classList.toggle('on', s.dataset.k === k));
   const i = order.indexOf(k);
   el('prog').style.width = (k==='cal'||k==='nofit' ? 100 : (i/order.length*100)) + '%';
-  el('nav').style.display = i >= 0 && !['rev','spend','role','start','problem'].includes(k) ? 'flex' : 'none';
+  el('nav').style.display = i >= 0 && !['rev','problem'].includes(k) ? 'flex' : 'none';
   el('back').classList.toggle('on', history.length > 0 && k !== 'cal');
   el('err').textContent = '';
   const inp = S(k).querySelector('input'); if (inp) setTimeout(() => inp.focus(), 60);
@@ -275,17 +236,17 @@ function show(k){
 function valid(k){
   if (k==='contact') return v('first').length < 2 ? 'Please add your first name.' : v('last').length < 1 ? 'Please add your last name.'
     : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email')) ? 'Please add a valid email.'
-    : !v('phone') ? 'Please add your phone number.' : phoneOk() ? '' : "That number doesn't look right. Check the digits and the country.";
-  if (k==='site') return /^[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(cleanSite(v('site'))) ? '' : 'Please add your website, like yourbrand.com';
+    : !v('phone') ? 'Please add your phone number.' : !phoneOk() ? "That number doesn't look right. Check the digits and the country."
+    : /^[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(cleanSite(v('site'))) ? '' : 'Please add your website, like yourbrand.com';
   if (k==='rev') return ans.rev ? '' : 'Please pick one.';
-  if (['rev','spend','role','start','problem'].includes(k)) return ans[k] ? '' : 'Please pick one.';
+  if (['rev','problem'].includes(k)) return ans[k] ? '' : 'Please pick one.';
   return '';
 }
 function go(nextK){
   if (BLOCK_UNDER_10K && order[cur] === 'rev' && ans.rev === 'Under $10k'){ log('Under $10k (no calendar)'); gtag('event','form_under_10k'); history.push('rev'); cur = order.indexOf('rev'); save(); show('nofit'); return; } history.push(order[cur]); cur = order.indexOf(nextK); save(); show(nextK); }
 function next(){
   const k = order[cur];
-  if (k==='site') el('site').value = cleanSite(v('site'));
+  if (k==='contact') el('site').value = cleanSite(v('site'));
   const e = valid(k);
   if (e){ el('err').textContent = e; S(k).querySelector('input')?.focus(); return; }
   if (cur < order.length - 1) go(order[cur+1]); else finish();
@@ -294,29 +255,48 @@ function finish(){
   for (const k of order) { const e = valid(k); if (e) { cur = order.indexOf(k); history = order.slice(0, cur); show(k); el('err').textContent = e; return; } }
   save();
   if (BLOCK_UNDER_10K && ans.rev === 'Under $10k'){ log('Under $10k (no calendar)'); history.push(order[cur]); show('nofit'); return; }
-  log('Form done, not booked yet · ' + [quality(), ans.role, ans.start, ans.problem].join(' · '));
+  log('Form done, not booked yet · ' + [quality(), ans.problem].join(' · '));
   history.push(order[cur]); show('cal');
   const m = el('main'); m.style.paddingBottom = '0'; m.style.flex = '0 0 auto';
-  fbq('trackCustom','FormCompleted',{revenue:ans.rev, spend:ans.spend, start:ans.start});
-  gtag('event','generate_lead',{revenue:ans.rev, spend:ans.spend, start:ans.start});
+  fbq('trackCustom','FormCompleted',{revenue:ans.rev, problem:ans.problem});
+  gtag('event','generate_lead',{revenue:ans.rev, problem:ans.problem});
   const pre = el('calpre'); if (pre) pre.remove();
-  const box = el('cal'); box.style.height = (window.innerWidth < 700 ? 1150 : 760) + 'px';
+  buildCal();
+  const box = el('cal'); ['position','left','top','opacity','pointer-events','z-index'].forEach(x => box.style.removeProperty(x));
+}
+// the calendar with the answers filled in; built in the background as soon as the contact step is valid
+function calUrl(){
   const f = { name: (v('first') + ' ' + v('last')).trim(), email: v('email'),
-    a1: brandFromSite(v('site')), a2: cleanSite(v('site')), a3: '-', a4: ans.rev, a5: ans.spend, a6: phoneFull() };
-  const qs = Object.entries(f).map(([k, x]) => k + '=' + encodeURIComponent(x)).join('&');
-  const init = () => Calendly.initInlineWidget({ url: CAL + '&' + qs, parentElement: box });
-  window.Calendly ? init() : window.addEventListener('load', init);
+    a1: brandFromSite(v('site')), a2: cleanSite(v('site')), a3: '-', a4: ans.rev, a5: '-', a6: phoneFull() };
+  return CAL + '&' + Object.entries(f).map(([k, x]) => k + '=' + encodeURIComponent(x)).join('&');
+}
+function buildCal(){
+  const box = el('cal'), url = calUrl();
+  if (box.dataset.url === url && box.querySelector('iframe')) return;
+  if (!window.Calendly) { window.addEventListener('load', buildCal, { once:true }); return; }
+  box.innerHTML = ''; box.dataset.url = url;
+  box.style.height = (window.innerWidth < 700 ? 1150 : 760) + 'px';
+  Calendly.initInlineWidget({ url, parentElement: box });
+}
+let preT;
+function preBuild(){
+  clearTimeout(preT);
+  preT = setTimeout(() => {
+    if (order[cur] !== 'contact' || valid('contact') || S('cal').classList.contains('on')) return;
+    const box = el('cal'); box.style.cssText += ';position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1';
+    buildCal();
+  }, 700);
 }
 el('next').onclick = next;
 document.addEventListener('keydown', e => {
   const k = order[cur]; if (!k || !S(k).classList.contains('on')) return;
-  if (e.key === 'Enter' && !['rev','spend','role','start','problem'].includes(k)) { e.preventDefault(); next(); }
-  if (['rev','spend','role','start','problem'].includes(k)) {
+  if (e.key === 'Enter' && !['rev','problem'].includes(k)) { e.preventDefault(); next(); }
+  if (['rev','problem'].includes(k)) {
     const btns = [...S(k).querySelectorAll('.opt')]; const i = e.key.toUpperCase().charCodeAt(0) - 65;
     if (e.key.length === 1 && btns[i]) btns[i].click();
   }
 });
-['first','last','email','phone','site'].forEach(id => el(id).addEventListener('input', save));
+['first','last','email','phone','site'].forEach(id => { el(id).addEventListener('input', save); el(id).addEventListener('input', preBuild); el(id).addEventListener('change', preBuild); });
 el('site').addEventListener('blur', () => { if (v('site')) el('site').value = cleanSite(v('site')); });
 document.querySelectorAll('.opts').forEach(box => box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
   box.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
@@ -325,22 +305,22 @@ document.querySelectorAll('.opts').forEach(box => box.querySelectorAll('.opt').f
 }));
 el('back').onclick = () => {
   const prev = history.pop(); if (!prev) return;
-  el('cal').innerHTML = ''; el('cal').style.height = ''; el('main').style.paddingBottom = ''; el('main').style.flex = '';
+  el('cal').innerHTML = ''; el('cal').dataset.url = ''; el('cal').style.height = ''; el('main').style.paddingBottom = ''; el('main').style.flex = '';
   cur = order.indexOf(prev); save(); show(prev);
 };
 window.addEventListener('message', e => {
   if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
-    log('Booked · ' + [quality(), ans.role, ans.start, ans.problem].join(' · ')); try { localStorage.removeItem(KEY); } catch(_){}
+    log('Booked · ' + [quality(), ans.problem].join(' · ')); try { localStorage.removeItem(KEY); } catch(_){}
     setTimeout(() => { window.location.href = '/booked/'; }, 350);
   }
 });
 // warm up the calendar in the background so the last step opens fast
-window.addEventListener('load', () => setTimeout(() => {
+window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
   if (el('cal').querySelector('iframe')) return;
   const f = document.createElement('iframe'); f.id = 'calpre'; f.src = CAL; f.tabIndex = -1; f.setAttribute('aria-hidden','true');
   f.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:0;border:0';
   document.body.appendChild(f);
-}, 1500));
+}, 0));
 // email domain dropdown: type the part before @, tap a provider
 (() => {
   const DOMAINS = ['gmail.com','outlook.com','icloud.com','hotmail.com','yahoo.com'];
