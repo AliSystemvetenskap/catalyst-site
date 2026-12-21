@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YGKMBTPYRS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YGKMBTPYRS');</script>
+<!-- End Google Analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CATALYST | Book Your Free Growth Audit</title>
@@ -278,7 +282,7 @@ function valid(k){
   return '';
 }
 function go(nextK){
-  if (BLOCK_UNDER_10K && order[cur] === 'rev' && ans.rev === 'Under $10k'){ log('Under $10k (no calendar)'); history.push('rev'); cur = order.indexOf('rev'); save(); show('nofit'); return; } history.push(order[cur]); cur = order.indexOf(nextK); save(); show(nextK); }
+  if (BLOCK_UNDER_10K && order[cur] === 'rev' && ans.rev === 'Under $10k'){ log('Under $10k (no calendar)'); gtag('event','form_under_10k'); history.push('rev'); cur = order.indexOf('rev'); save(); show('nofit'); return; } history.push(order[cur]); cur = order.indexOf(nextK); save(); show(nextK); }
 function next(){
   const k = order[cur];
   if (k==='site') el('site').value = cleanSite(v('site'));
@@ -294,6 +298,7 @@ function finish(){
   history.push(order[cur]); show('cal');
   const m = el('main'); m.style.paddingBottom = '0'; m.style.flex = '0 0 auto';
   fbq('trackCustom','FormCompleted',{revenue:ans.rev, spend:ans.spend, start:ans.start});
+  gtag('event','generate_lead',{revenue:ans.rev, spend:ans.spend, start:ans.start});
   const pre = el('calpre'); if (pre) pre.remove();
   const box = el('cal'); box.style.height = (window.innerWidth < 700 ? 1150 : 760) + 'px';
   const f = { name: (v('first') + ' ' + v('last')).trim(), email: v('email'),
